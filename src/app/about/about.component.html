@@ -1,0 +1,55 @@
+<p>about works!</p>
+<div class="container">
+  <h1>counter app</h1>
+  <h3 class="count">{{count}}</h3>
+  <div class="btn-container">
+    <button (click)="handleCounter('plus')" class="btn btn1">Increment </button>
+    <button (click)="handleCounter('reset')" class="btn btn2">Reset</button>
+    <button (click)="handleCounter('minus')" class="btn btn3">Decrement</button>
+  </div>
+</div>
+<hr />
+
+
+
+<div>
+  <h1>Get and Set Input field Value</h1>
+  <h2>{{username}}</h2>
+  <input class="inputfield" #userNameField value="{{username}}" (input)="getUserName($event)" type="text"
+    placeholder="enter user name" />
+  <div class="btn-container">
+    <button (click)="setUserName()" class="btn btn1">Set User name </button>
+    <button class="btn btn3" (click)="getUserNameWithTemplate(userNameField.value)">Get User name </button>
+  </div>
+</div>
+<hr />
+
+<br />
+<div>
+  <input [(ngModel)]="karishma " type="text" placeholder="enter your name" />
+  <h3>{{karishma}}</h3>
+</div>
+
+<hr />
+
+
+
+
+<div>
+  <h1>For loop contextual</h1>
+  @for (employee of employees;
+  track employee;
+  let i=$index;
+  let f= $first;
+  let l = $last;
+  let o =$odd;
+  let e = $even
+  ) {
+  @if(o){
+  <p style="background-color: aqua;">{{i+1}} {{employee}}</p>
+  }@else {
+  <p style="border: 1px solid aqua;">{{i+1}} {{employee}}</p>
+  }
+
+  }
+</div>

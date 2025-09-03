@@ -1,0 +1,41 @@
+<p>home works!</p>
+
+<form #userForm="ngForm" (ngSubmit)="addUser(userForm.value)">
+  <input type="text" name="id" placeholder="enter your id" [ngModel]="selecteUser?.id" />
+  <input type="text" name="name" placeholder="enter your name" [ngModel]="selecteUser?.name" />
+  <input type="text" name="email" placeholder="enter your email" [ngModel]="selecteUser?.email" />
+  @if(!selecteUser){
+  <button>Add New User</button>
+  }@else{
+  <button>Update User</button>
+  }
+
+</form>
+
+<div>
+  <!-- @for (product of productData; track product.id) {
+  <ul style="border: 2px solid blueviolet; margin: 2rem; padding: 1rem;">
+    <li><b>Name:</b>{{product.title}}</li>
+    <li><b>Description:</b>{{product.description}}</li>
+    <li><b>Category:</b>{{product.category}}</li>
+    <li><b>Price:</b>{{product.price}}</li>
+    <li><b>Stock:</b>{{product.stock}}</li>
+    <li><b>Brand:</b>{{product.brand}}</li>
+    <img src={{product.thumbnail}} />
+  </ul>
+  } -->
+  <div *ngIf="users && users.length > 0; else noData">
+    <h2>Users List</h2>
+    <ul *ngFor="let user of users">
+      <li><b> {{ user.id }} </b></li>
+      <li>{{ user.name }}</li>
+      <li>{{ user.email }}</li>
+      <li><button (click)="deleteUser(user.id)">Delete</button></li>
+      <li><button (click)="selectedUser(user.id)">Update</button></li>
+    </ul>
+  </div>
+
+  <ng-template #noData>
+    <p>No users found.</p>
+  </ng-template>
+</div>

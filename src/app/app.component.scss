@@ -1,0 +1,58 @@
+$primary_color: #fff;
+$secondary_color: #000;
+$tertiary_color: rgba(209, 227, 52, 0.805);
+$accent_color: rgba(136, 255, 162, 0.533);
+
+.container {
+  background-color: $primary_color;
+
+  padding: 1rem 2rem;
+
+  h1 {
+    text-align: center;
+  }
+  h3 {
+    text-align: center;
+  }
+  .btn-container {
+    text-align: center;
+  }
+  .btn {
+    background-color: $tertiary_color;
+    border: 2px solid black;
+    border-radius: 5px;
+    padding: 0.3rem 0.5rem;
+    margin-left: 2rem;
+    transition: all 0.3 ease;
+    align-content: center;
+    cursor: pointer;
+
+    &:hover {
+      opacity: 0.8;
+      border: none;
+    }
+  }
+
+  .btn1 {
+    background-color: $tertiary_color;
+  }
+  .btn2 {
+    background-color: $secondary_color;
+    color: $primary_color;
+  }
+  .btn3 {
+    background-color: $accent_color;
+  }
+}
+
+.inputfield {
+  padding: 0.3rem 2rem;
+  margin: 0.5rem;
+}
+
+.box {
+  background-color: aquamarine;
+  height: 100px;
+  width: 100px;
+  margin: 0.8rem;
+}

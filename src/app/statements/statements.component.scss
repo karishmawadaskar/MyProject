@@ -1,0 +1,33 @@
+$primary_color: #fff;
+$secondary_color: #000;
+$tertiary_color: rgba(209, 227, 52, 0.805);
+$accent_color: rgba(136, 255, 162, 0.533);
+
+.toggle-container {
+  margin: 2rem;
+
+  button {
+    padding: 0.3rem 0.7rem;
+    margin: 0.3rem;
+    background-color: rgb(73, 66, 200);
+    border-radius: 0.5rem;
+    border: none;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}
+.box1 {
+  background-color: red;
+  height: 100px;
+  width: 100px;
+  margin-top: 0.5rem;
+}
+
+.box2 {
+  background-color: rgb(255, 0, 136);
+  height: 100px;
+  width: 100px;
+  margin-top: 0.5rem;
+}

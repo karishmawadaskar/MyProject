@@ -1,0 +1,127 @@
+<div>
+  <form>
+    <h1>Reactive form in angular</h1>
+    <input type="text" placeholder="Enter name" [formControl]="name" /><br /><br />
+    <input type="text" placeholder="Enter password" [formControl]="password" /><br /><br />
+    <button type="button" (click)="displayValue()">login</button><br /><br />
+  </form>
+</div>
+<br />
+<hr />
+
+<div>
+  <form [formGroup]="userProfile" (ngSubmit)="onSubmit()">
+    <h1>form grouping</h1>
+    <br /><br />
+    <input type="text" placeholder="Enter name" formControlName="name2" />
+    <span class="alert" *ngIf="name2?.hasError('required')">Name is required</span>
+    <span class="error" *ngIf="name2?.invalid && (name2?.dirty || name2?.touched)">*Provide Enter user name</span>
+    <br /><br />
+    <input type="text" placeholder="Enter password" formControlName="password2" />
+    <span class="alert" *ngIf="password2?.hasError('required')">Name is required</span>
+    <span class="error" *ngIf="password2?.invalid && (password2?.dirty || password2?.touched)">*password length should
+      be minimum five.
+    </span>
+    <br /><br />
+    <input type="email" placeholder="enter email" formControlName="email2" />
+    <span class="alert" *ngIf="email2?.hasError('required')">Name is required</span>
+    <span class="error" *ngIf="email2?.invalid && (email2?.dirty || email2?.touched)">*provide valid email
+      adddress.</span>
+    <br /><br />
+    <button>Submit</button>
+    <br /><br />
+    <button (click)="setValue2()">set user value</button><br />
+    <br /><br />
+  </form>
+</div>
+<hr />
+
+
+<form #userForm="ngForm" (ngSubmit)="addUserInfo(userForm.value)">
+  <h1>Template Driven Form</h1><br />
+  <input #name3="ngModel" type="text" placeholder="Enter your name" name="name3" ngModel />
+  <span class="alert" *ngIf="name3.invalid && name3.touched">Name is required</span><br /><br />
+
+  <input #password3="ngModel" minlength="5" maxlength="10" type="password" placeholder="Enter your password"
+    name="password3" ngModel />
+  <span class="alert" *ngIf="password3.invalid && password3.touched"> Please enter valid password</span><br /><br />
+
+  <input #email3="ngModel" type="email" placeholder="Enter your email" name="email3" ngModel />
+  <span class="alert" *ngIf="email3.invalid && email3.touched"> Please enter valid email</span><br /><br />
+
+  <input #address="ngModel" type="text" pattern="[a-zA-Z0-9\s]+" placeholder="Enter your adress" name="address"
+    ngModel />
+  <span class="alert" *ngIf="address.invalid && address.touched"> Please enter valid address</span><br /><br />
+
+  <select #gender="ngModel" name="gender" ngModel>
+    <option>select gender</option>
+    <option>male</option>
+    <option>female</option>
+    <option>others</option>
+  </select><br /><br />
+  <input type="range" min="0" max="20" name="range" ngModel /><br /><br />
+  <button [disabled]="userForm.invalid">Add User</button><br /><br />
+</form>
+<br />
+<p>{{userInfo?.name3}}</p>
+<p>{{userInfo?.password3}}</p>
+<p>{{userInfo?.gender}}</p>
+<p>{{userInfo?.range}}</p>
+<p>{{userInfo?.email3}}</p>
+<p>{{userInfo?.address}}</p>
+
+<hr />
+
+<h1>login works!</h1>
+<button (click)="trial(10,20)">try</button><br /><br />
+
+@for (user of users; track user) {
+<h1>{{users}}</h1>
+
+}
+<br /><br />
+<hr />
+
+@for (item of students; track item; let id=$index) {
+<div>
+  <span>{{id+1}} </span>
+  <span>{{item.name}} </span>
+  <span>{{item.city}} </span>
+  <span>{{item.work}} </span>
+  <button (click)="getname(item.name)">get name</button>
+</div>
+}
+<!-- 
+@for (user of users; Track user) {   (this is really silly mistake just because of t of track is capital its throw an error)
+<h1>{{users}}</h1>
+} -->
+<br /><br />
+<hr />
+<br />
+<div>
+  <button (click)="handlecolor('red')">red</button>
+  <button (click)="handlecolor('blue')">blue</button>
+  <button (click)="handlecolor('green')">green</button>
+  <button (click)="handlecolor('orange')">orange</button>
+  <input type="text" placeholder="Enter color name" (input)="changecolor($event)">
+  <br /><br />
+  @switch(color){
+  @case('red'){
+  <h4 style="background-color: red; padding: 0.5rem;">color is red</h4>
+  }
+  @case('blue'){
+  <h4 style="background-color: blue; padding: 0.5rem;">color is blue</h4>
+  }
+  @case('green'){
+  <h4 style="background-color: green; padding: 0.5rem;">color is green</h4>
+  }
+  @case('orange'){
+  <h4 style="background-color: orange; padding: 0.5rem;">color is orange</h4>
+  }
+  @default {
+  <h4 style="background-color: black; color: white; padding: 0.5rem;">no color</h4>
+  }
+  }
+</div>
+<br /><br />
+<hr />

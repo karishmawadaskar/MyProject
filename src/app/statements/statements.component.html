@@ -1,0 +1,21 @@
+<p>statements works!</p>
+<div>
+  <h1>Toggle with if else statements</h1>
+  <div class="toggle-container">
+    <button (click)="hide()">Hide</button>
+    <button (click)="show()">show</button>
+    <button (click)="toggle()">toggle</button>
+    <button (click)="toggle()">{{display?'hide':'show'}}</button>
+  </div>
+  @if (display == true){<div class="box"></div> }
+  <hr />
+  <div>
+    <button (click)="toggledivs()">toggle conatain</button>
+    @if(displayOneDiv == true){
+    <div class="box1"></div>
+    }
+    @else {
+    <div class="box2"></div>
+    }
+  </div>
+  <hr />
